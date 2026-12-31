@@ -1,7 +1,16 @@
 /* Global styles */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-dark: #313638;
+  --color-dark-deep: #1c2022;
+  --color-dark-soft: #3a4043;
+}
+
+/* Declared as a utility so the button classes below can @apply it */
+@utility btn {
+  @apply inline-flex items-center justify-center min-h-11 rounded-sm px-4 py-2 font-medium transition-colors;
+}
 
 @layer base {
   h1 {
@@ -28,16 +37,16 @@
     @apply text-base font-bold mb-4;
   }
 
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-blue-300;
+    @apply outline-2 outline-offset-2 outline-blue-300;
   }
 }
 
 @layer components {
-  .btn {
-    @apply inline-flex items-center justify-center min-h-11 rounded px-4 py-2 font-medium transition-colors;
-  }
-
   .primary-btn {
     @apply btn bg-blue-600 text-white hover:bg-blue-700;
   }

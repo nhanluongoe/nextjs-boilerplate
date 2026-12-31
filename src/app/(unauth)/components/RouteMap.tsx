@@ -39,7 +39,7 @@ const ROUTE_FOLDERS: RouteFolder[] = [
 ];
 
 const rowClasses =
-  'group flex min-h-11 items-center justify-between gap-4 rounded px-3 font-mono text-sm transition-colors hover:bg-dark-deep hover:text-white focus-visible:outline-dark-deep';
+  'group flex min-h-11 items-center justify-between gap-4 rounded-sm px-3 font-mono text-sm transition-colors hover:bg-dark-deep hover:text-white focus-visible:outline-dark-deep';
 
 function RouteRow({ file, path, isPage }: RouteFile) {
   const content = (

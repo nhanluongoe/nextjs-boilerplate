@@ -14,7 +14,7 @@ export default async function IndexPage() {
     <>
       <section className="grid lg:grid-cols-2">
         <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:py-24 lg:pr-16 xl:pl-[calc(max(0px,(100vw-1280px)/2)+2rem)]">
-          <h1 className="mb-5 max-w-xl text-balance text-4xl leading-[1.08] tracking-tight sm:text-5xl">
+          <h1 className="mb-5 max-w-xl text-balance text-4xl leading-[1.08] tracking-tight sm:text-5xl sm:leading-none">
             Start your Next.js app with the setup already done
           </h1>
           <p className="mb-8 max-w-lg text-lg text-zinc-300">

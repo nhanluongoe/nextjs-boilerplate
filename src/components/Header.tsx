@@ -2,7 +2,7 @@ import { REPO_URL } from '@/utils/constants';
 import Link from 'next/link';
 
 const navLinkClasses =
-  'inline-flex min-h-11 items-center rounded px-3 text-zinc-200 transition-colors hover:bg-white/10 hover:text-white';
+  'inline-flex min-h-11 items-center rounded-sm px-3 text-zinc-200 transition-colors hover:bg-white/10 hover:text-white';
 
 export default function Header() {
   return (
