@@ -9,7 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        dark: '#313638',
+        dark: {
+          DEFAULT: '#313638',
+          deep: '#1c2022',
+          soft: '#3a4043',
+        },
       },
     },
   },

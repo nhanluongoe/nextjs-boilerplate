@@ -4,9 +4,9 @@ import { ReactNode } from 'react';
 
 export default function UnauthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col justify-between w-full min-h-screen mx-auto">
+    <div className="flex min-h-screen w-full flex-col">
       <Header />
-      {children}
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   );

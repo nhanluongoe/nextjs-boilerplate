@@ -17,6 +17,8 @@ export default function SignInLayout({
   children: Readonly<React.ReactNode>;
 }) {
   return (
-    <div className="text-center mt-0 mx-auto max-w-[1280px]">{children}</div>
+    <div className="mx-auto max-w-[1280px] px-4 py-16 text-center sm:px-8">
+      {children}
+    </div>
   );
 }
