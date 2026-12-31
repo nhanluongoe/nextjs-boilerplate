@@ -1,14 +1,20 @@
-import Link from 'next/link';
+import { REPO_URL } from '@/utils/constants';
 
 export default function Footer() {
   return (
-    <div className="m-8 text-center">
+    <footer className="mx-auto flex w-full max-w-[1280px] flex-wrap justify-between gap-x-6 gap-y-2 px-4 py-8 text-zinc-300 sm:px-8">
       <p>
         Created by{' '}
-        <Link href="https://nhanluong.dev" className="link">
+        <a href="https://nhanluong.dev" className="link">
           Nhan Luong
-        </Link>
+        </a>
       </p>
-    </div>
+      <p>
+        Free to use under the{' '}
+        <a href={`${REPO_URL}/blob/main/LICENSE`} className="link">
+          MIT License
+        </a>
+      </p>
+    </footer>
   );
 }

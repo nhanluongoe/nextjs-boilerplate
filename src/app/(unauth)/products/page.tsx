@@ -36,7 +36,7 @@ export default function ProductPage() {
   return (
     <div>
       <h1>Product Page</h1>
-      <div className="flex gap-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         {MOCK_PRODUCTS.map((product) => (
           <ProductCard
             key={product.id}

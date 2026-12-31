@@ -28,19 +28,26 @@
     @apply text-base font-bold mb-4;
   }
 
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-300;
+  }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center rounded px-4 py-2 font-medium transition-colors;
+    @apply inline-flex items-center justify-center min-h-11 rounded px-4 py-2 font-medium transition-colors;
   }
 
   .primary-btn {
-    @apply btn bg-blue-500 text-white hover:bg-blue-600;
+    @apply btn bg-blue-600 text-white hover:bg-blue-700;
   }
 
   .secondary-btn {
     @apply btn bg-gray-500 text-white hover:bg-gray-600;
+  }
+
+  .outline-btn {
+    @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10;
   }
 
   .danger-btn {
