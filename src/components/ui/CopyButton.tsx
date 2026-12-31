@@ -46,7 +46,7 @@ export default function CopyButton({
       onClick={handleCopy}
       aria-label={status === 'idle' ? label : undefined}
       className={cn(
-        'min-h-11 shrink-0 rounded px-3 text-sm font-medium text-blue-300 transition-colors hover:bg-white/10 hover:text-white',
+        'min-h-11 shrink-0 rounded-sm px-3 text-sm font-medium text-blue-300 transition-colors hover:bg-white/10 hover:text-white',
         className
       )}
     >

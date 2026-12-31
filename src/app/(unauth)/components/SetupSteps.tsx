@@ -12,7 +12,8 @@ interface SetupStep {
 const SETUP_STEPS: SetupStep[] = [
   {
     title: 'Clone and install',
-    description: 'Swap project-name for the name of your app.',
+    description:
+      'You need Node.js 22.22.1 or newer. Swap project-name for the name of your app.',
     code: `git clone --depth=1 ${REPO_URL}.git project-name\ncd project-name\nnpm install`,
     copyLabel: 'Copy the clone and install commands',
   },
