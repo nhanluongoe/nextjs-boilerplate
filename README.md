@@ -1,6 +1,6 @@
 # Next.js Boilerplate and Starter-Kit. Minimal yet scalable setup for Next.js projects
 
-A Next.js 16 boilerplate that helps you jump right into building your app without having to set up everything from scratch every time you start a new project. It comes with a minimal yet scalable setup that includes Next.js 16 with Turbopack, React 19, TypeScript, TailwindCSS, ESLint 9, Prettier, Husky, Lint-staged, Commitlint, and SEO-friendly features.
+A Next.js 16 boilerplate that helps you jump right into building your app without having to set up everything from scratch every time you start a new project. It comes with a minimal yet scalable setup that includes Next.js 16 with Turbopack, React 19, TypeScript 6, TailwindCSS 4, ESLint 9, Prettier, Husky, Lint-staged, Commitlint, and SEO-friendly features.
 
 ## Live Demo
 
@@ -11,8 +11,8 @@ Check out the live demo of this boilerplate in action:
 ## Features
 
 - [x] [Next.js 16](https://nextjs.org): Full-fledged framework for React apps with Turbopack
-- [x] [Typescript](https://typescriptlang.org): Type checking and better code quality
-- [x] [TailwindCSS](https://tailwindcss.com/): Utility-first CSS framework
+- [x] [Typescript 6](https://typescriptlang.org): Type checking and better code quality
+- [x] [TailwindCSS 4](https://tailwindcss.com/): Utility-first CSS framework with CSS-based configuration
 - [x] [ESLint 9](https://eslint.org): Modern pluggable linting utility for JavaScript
 - [x] [Prettier](https://prettier.io): Opinionated code formatter
 - [x] [Husky](https://typicode.github.io/husky): Git hooks made easy
@@ -25,6 +25,8 @@ Check out the live demo of this boilerplate in action:
 
 ## Use this boilerplate
 
+You need [Node.js](https://nodejs.org) 22.22.1 or newer.
+
 You can either clone this repository using command line or clicking on the "Use this template" button to create a new repository with the same directory structure.
 
 ```sh
@@ -34,9 +36,9 @@ npm install
 npm run dev
 ```
 
-Make sure you config your NextAuth before running the project. For this boilerplate, it uses Github as the authentication provider so you need to create a Github OAuth app and set the `GITHUB_ID` and `GITHUB_SECRET` environment variables in your `.env` file. You can find more information about how to do this in the [NextAuth documentation](https://authjs.dev/guides/configuring-github).
+Make sure you config your NextAuth before running the project. For this boilerplate, it uses Github as the authentication provider so you need to create a Github OAuth app and set the `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` environment variables in your `.env.local` file. You can find more information about how to do this in the [NextAuth documentation](https://authjs.dev/guides/configuring-github).
 
-Basically your .env file should look like this:
+Basically your `.env.local` file should look like this:
 
 ```env
 AUTH_SECRET="yourAuthSecret" 
@@ -57,49 +59,64 @@ AUTH_GITHUB_SECRET=yourGithubClientSecret
 |   |-- app                             # Next.js App Router
 |   |   |-- (auth)                      # (Group) Private routes
 |   |   |   |-- layout.tsx              # Authenticated layout
-|   |   |   |-- profile                 # (Module) Profile page
-|   |   |   |   `-- page.tsx
+|   |   |   `-- profile                 # (Module) Profile page
+|   |   |       `-- page.tsx
 |   |   |-- (unauth)                    # (Group) Public routes
+|   |   |   |-- components              # Components for the index page
 |   |   |   |-- layout.tsx              # Unauthenticated layout
 |   |   |   |-- page.tsx                # Unauthenticated index page
-|   |   |   `-- products                # (Module) Product page
-|   |   |       |-- components          # Components for the product page
-|   |   |       |   `-- ProductCard.tsx
+|   |   |   |-- products                # (Module) Product page
+|   |   |   |   |-- components          # Components for the product page
+|   |   |   |   |   `-- ProductCard.tsx
+|   |   |   |   |-- layout.tsx
+|   |   |   |   `-- page.tsx
+|   |   |   `-- sign-in                 # (Module) Sign-in page
+|   |   |       |-- components          # Components for the sign-in page
+|   |   |       |   `-- SignInForm.tsx
 |   |   |       |-- layout.tsx
 |   |   |       `-- page.tsx
+|   |   |-- api                         # API route handlers
+|   |   |   `-- auth
 |   |   |-- layout.tsx                  # App layout
+|   |   |-- not-found.tsx               # 404 page
 |   |   |-- robots.ts                   # Robots.txt
 |   |   `-- sitemap.ts                  # Sitemap.xml
 |   |-- components                      # Global components
 |   |   |-- Footer.tsx
 |   |   |-- Header.tsx
+|   |   |-- SignOutForm.tsx
 |   |   `-- ui                          # Atomic design components
 |   |       |-- Button.tsx
+|   |       |-- CodeBlock.tsx
+|   |       |-- CopyButton.tsx
 |   |       `-- Tag.tsx
-|   |-- api                             # Global API route handlers
-|   |   `-- auth
+|   |-- libs                            # 3rd-party libraries
+|   |   |-- auth.ts
+|   |   `-- axios.ts
 |   |-- styles
-|   |   `-- global.css                  # Global styles
+|   |   `-- global.css                  # Global styles and TailwindCSS theme
 |   |-- types                           # Global types
 |   |   `-- global.ts
-|   |-- libs                            # 3rd-party libraries
-|   |   `-- auth.ts
-|   `-- utils                           # Global utility functions
+|   `-- utils                           # Global constants and utility functions
+|       |-- constants.ts
 |       `-- helpers.ts
-|-- tailwind.config.ts                  # TailwindCSS configuration
-|-- .eslintrc.json                      # ESLint configuration
+|-- .husky                              # Git hooks
 |-- .prettierrc                         # Prettier configuration
 |-- LICENSE
 |-- README.md
 |-- commitlint.config.ts                # Commitlint configuration
+|-- eslint.config.mjs                   # ESLint configuration
 |-- lint-staged.config.js               # Lint-staged configuration
-|-- next-env.d.ts
-|-- next.config.mjs
+|-- next.config.mjs                     # Next.js configuration
 |-- package-lock.json
 |-- package.json
 |-- postcss.config.mjs                  # PostCSS configuration
 `-- tsconfig.json                       # Typescript configuration
 ```
+
+## TailwindCSS configuration
+
+TailwindCSS 4 is configured in CSS, so there is no `tailwind.config.ts`. Add your colors, fonts and other design tokens to the `@theme` block in `src/styles/global.css`.
 
 ## Commit message convention
 
